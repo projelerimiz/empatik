@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Empatik Oyun | Değerler Temelli 3B Deneyim</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #f97316; 
+            --secondary-color: #10b981; 
+            --dark-bg: #1f2937; 
+            --text-light: #f9fafb;
+            --text-dark: #111827;
+            --tag-bg: #ffedd5; 
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #f3f4f6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark-bg), var(--primary-color));
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        nav {
+            background: #fff;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 0 20px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover { color: var(--secondary-color); }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        h2 { color: var(--primary-color); text-align: center; margin-bottom: 30px; font-size: 2rem; }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            transition: 0.3s;
+        }
+
+        .gallery-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        .gallery-card img { width: 100%; height: 160px; object-fit: cover; }
+        .gallery-card p { padding: 15px; font-weight: 600; text-align: center; margin: 0; }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #ecfdf5; 
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .stats-table th, .stats-table td { padding: 15px; text-align: center; border: 1px solid #a7f3d0; }
+        .stats-table th { background-color: var(--secondary-color); color: white; }
+
+        .download-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            padding: 30px;
+            background: #fff7ed; 
+            border-radius: 20px;
+        }
+
+        .qr-box { text-align: center; max-width: 220px; }
+        .qr-box img {
+            width: 100%;
+            border: 4px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 10px;
+            background: white;
+        }
+
+        .coming-soon {
+            margin-top: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .footer {
+            background: var(--dark-bg);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .tag {
+            background: var(--tag-bg);
+            color: var(--primary-color);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        /* --- MOBİL UYUMLU CHATBOT STILLERI --- */
+        #chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+        }
+
+        #chat-button {
+            width: 65px;
+            height: 65px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            color: white;
+            font-size: 30px;
+            transition: 0.3s;
+        }
+
+        #chat-window {
+            display: none;
+            width: 360px;
+            height: 520px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            flex-direction: column;
+            overflow: hidden;
+            position: absolute;
+            bottom: 85px;
+            right: 0;
+            border: 1px solid #ddd;
+        }
+
+        /* Mobilde pencere genişliği ayarı */
+        @media screen and (max-width: 480px) {
+            #chat-window {
+                width: calc(100vw - 40px);
+                height: 70vh;
+                right: 0;
+            }
+        }
+
+        #chat-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f9f9f9;
+        }
+
+        .message { padding: 10px 15px; border-radius: 15px; max-width: 80%; font-size: 0.9rem; }
+        .user-msg { background: var(--primary-color); align-self: flex-end; color: white; border-bottom-right-radius: 2px; }
+        .bot-msg { background: #e5e7eb; align-self: flex-start; color: var(--text-dark); border-bottom-left-radius: 2px; }
+
+        #chat-input-area {
+            display: flex;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+
+        #chat-input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 10px 15px;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        #send-btn {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Empatik Oyun</h1>
+    <p>Özel Gereksinim Senaryolarına Dayalı Değerler Temelli 3B Deneyim</p>
+    <div style="margin-top: 20px;">
+        <span class="tag">Saygı</span>
+        <span class="tag">Sevgi</span>
+        <span class="tag">Yardımseverlik</span>
+    </div>
+</header>
+
+<nav>
+    <a href="#proje">Proje Hakkında</a>
+    <a href="#galeri">Görseller</a>
+    <a href="#indir"> Oyunu İndir</a>
+</nav>
+
+<div class="container">
+    <section id="proje" class="section">
+        <h2>Empatiyi Dijitalle Somutlaştırıyoruz</h2>
+        <p>Geleneksel empati eğitimi çoğu zaman teorik kalmaktadır. <strong>Empatik Oyun</strong>, ortaokul öğrencilerinin özel gereksinimli bireylerin yaşadığı zorlukları (görme, işitme, bedensel engel, disleksi, renk körlüğü) bizzat deneyimlemesini sağlayarak "saygı, sevgi ve yardımseverlik" değerlerini davranışa dönüştürmeyi amaçlar.</p>
+        <p><em>Simülasyonumuzda gerçek yaşam senaryoları (karşıdan karşıya geçme, alışveriş yapma) yer almaktadır.</em></p>
+    </section>
+
+    <section id="galeri" class="section">
+        <h2>Deneyim Sahneleri</h2>
+        <div class="gallery">
+            <div class="gallery-card"><img src="resim/gorme.png" alt=""><p>Görme Engeli</p></div>
+            <div class="gallery-card"><img src="resim/bedensel.png" alt=""><p>Bedensel Engel</p></div>
+            <div class="gallery-card"><img src="resim/disleksi.png" alt=""><p>Disleksi</p></div>
+            <div class="gallery-card"><img src="resim/renkkorlugu.png" alt=""><p>Renk Körlüğü</p></div>
+            <div class="gallery-card"><img src="resim/market.png" alt=""><p>Market</p></div>
+        </div>
+    </section>
+
+    <section id="indir" class="section">
+        <h2>Deneyimlemeye Başla</h2>
+        <div class="download-container">
+            <div class="qr-box">
+                <p><strong>Windows İçin İndir</strong></p>
+                <img src="resim/indir-qr.png" alt="İndirme QR Kodu">
+            </div>
+            <div class="store-box">
+                <p><strong>Google Play Store</strong></p>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store" style="width: 220px; opacity: 0.5;">
+                <div class="coming-soon">Mobil Versiyonu Çok Yakında</div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<div id="chat-widget">
+    <div id="chat-window">
+        <div id="chat-header">
+            <span>✨ Proje Asistanı</span>
+            <span style="cursor:pointer; font-size: 20px;" onclick="toggleChat()">&times;</span>
+        </div>
+        <div id="chat-messages">
+            <div class="message bot-msg">Merhaba! Bu araştırma projesiyle ilgili merak ettiğin her şeyi bana sorabilirsin.</div>
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Bir şey sor...">
+            <button id="send-btn" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+    <div id="chat-button" onclick="toggleChat()">💬</div>
+</div>
+
+<div class="footer">
+    <p>© 2026 Empatik Oyun Projesi</p>
+    <p>Unity | C# | Tinkercad | DeepSeek AI</p>
+</div>
+
+<script>
+    const DEEPSEEK_API_KEY = "sk-7ac4dd1326fa489096076a37e3979835"; 
+
+    const PROJE_VERILERI = `
+    Senaryonun hazırlanması;
+Oyun senaryosu şöyledir: Bir birey, her gün yol kenarındaki evinden karşıya geçmekte ve alışveriş yapmaktadır. Tiyatro kulübü üyesi olan bu birey, rol gereği özel gereksinimli bireyleri canlandırmaktadır. Role tamamen adapte olabilmek adına, her gün karşıdan karşıya geçerken ve alışveriş yaparken, kendisini farklı özel gereksinim türlerinde (görme yetersizliği, işitme yetersizliği, bedensel yetersizlik, renk görme bozukluğu ve disleksi) bir birey gibi hissederek bu deneyimi yaşamaktadır.
+
+Özet İnsanların toplum içinde huzurlu bir şekilde yaşaması, birbirini anlamasına yani empati kurmasına bağlıdır. Ancak okullarda, özel gereksinimli bireylerin yaşadığı görme, işitme, bedensel engeller veya disleksi gibi zorlukları öğrencilerin tam olarak anlamasını sağlayacak yeterli materyal bulunmamaktadır. Bu yüzden empati eğitimi çoğu zaman sözde kalmakta ve davranışa dönüşmemektedir. Bu sorundan hareketle gerçekleştirilen bu çalışmada; söz konusu gerçek yaşam güçlüklerini somutlaştıran “Empatik Oyun” isimli 3B dijital bir oyun geliştirerek, bu deneyimin ortaokul öğrencilerinin değerler bağlamında empati kurma süreçleri üzerindeki etkileri ve empatiyi tetikleyen ögeler incelenmiştir. “Empatik Oyun” görme, işitme, bedensel yetersizlik, renk görme bozukluğu ile disleksi türlerini, “karşıdan karşıya geçme” ve “alışveriş yapma” gerçek yaşam senaryoları içinde simüle etmiştir. Durum çalışması deseniyle yürütülen araştırmada, ortaokul öğrencilerinin oyun deneyimi sonrasındaki görüşleri nitel olarak analiz edilmiştir. Bulgular, öğrencilerde empatiyi en güçlü şekilde; görme engelli modunda karşıdan karşıya geçme gibi hayati risk içeren senaryoların, yoğun çaresizlik ve zorlanma hissinin ve çevrenin acımasız olarak simüle edilmesinin tetiklediğini göstermiştir. Ayrıca oyun deneyiminin, öğrencilerin özel gereksinimli bireylere yönelik bakış açısını değerler bağlamında saygı, sevgi ve yardımseverlik değerlerini içselleştirerek aktif yardım etme isteği gibi davranışsal bir niyete dönüştürdüğü ortaya konmuştur. Sonuç olarak, çoklu özel gereksinim türlerini bütünleştiren 3B dijital oyunun, öğrencilerin empatik anlayışını derinleştirmede ve bu anlayışı değer temelli kalıcı davranışlara dönüştürmede etkili bir eğitsel araç olduğu kanıtlanmıştır. Çalışma, benzer dijital simülasyonların tasarımına rehberlik edebilecek empati tetikleyici unsurları somutlaştırması açısından da önem taşımaktadır.
+---      
+
+Amaç Bu projenin amacı, görme yetersizliği, işitme yetersizliği, bedensel yetersizlik, renk görme bozukluğu ve disleksi ile ilişkili gerçek yaşam güçlüklerini somutlaştıran bir 3B dijital oyun geliştirerek; oyun içindeki senaryo ve görevlerin ortaokul öğrencilerinin değerler bağlamında empati kurma süreçleri üzerindeki etkileri ve bu deneyimin empati farkındalıklarını nasıl şekillendirdiğini incelemektir. Proje, yalnızca empati düzeyindeki değişimi gözlemlemekle kalmayıp, aynı zamanda özel gereksinim senaryolarında empatiyi hangi oyun ögelerinin nasıl tetiklediğini ortaya çıkarmayı amaçlamaktadır. Proje ile şu hedefler belirlenmiştir:
+• Okullarda değerler bağlamında özel gereksinime dayalı empati öğretimindeki materyal eksikliğini gidermek için erişilebilir ve kullanılabilir bir 3B dijital oyun tasarlamak,
+• Görme, işitme, bedensel yetersizlik, renk görme bozukluğu ve disleksi bağlamlarında gerçeğe yakın, etik ve güvenli senaryolar ile bu senaryolara bağlı anlamlı görevler oluşturmak,
+• Oyundaki senaryo ve görevlerin empati kurma süreçlerini nasıl yönlendirdiğini ve tetiklediğini analiz etmek,
+• 3B oyun deneyiminin değerler bağlamında empati farkındalığına etkisini betimlemektir.
+---
+
+Problem Durumu Toplumda özellikle görme yetersizliği, işitme yetersizliği, bedensel yetersizlik, renk görme bozukluğu ve disleksi gibi özel gereksinim türleri, günlük yaşam aktivitelerini farklı şekillerde zorlaştırmaktadır (Atıcı, 2014; Arslan vd., 2014; Genç, 2015; Balcı, 2019; Haksız ve Nuri, 2023). Bu zorlukları görünür kılmak ve kapsayıcı çözümler geliştirmek empati gerektirir. Okullarda empati konulu eğitimler verilse de (Yüksel, 2004; Şahin & Akbaba, 2010) öğrenciler, özel gereksinimli bireylerin çok boyutlu gerçek yaşam deneyimlerini doğrudan yaşamadığı için empati yüzeyde kalmakta; kalıplaşmış yargılar sürebilmektedir. Bu noktada, öğrencilerin söz konusu sorunları güvenli ve etik bir simülasyonla deneyimlemelerini sağlayabilecek 3B dijital oyunlar öne çıkmaktadır. Dijital oyunlar eğitimde kullanılabilen öğrenme ortamları arasında yer almakta (Kurt vd., 2013) ve akademik başarı, tutum ve görüşler üzerinde olumlu etkiler gösterebilmektedir (Arslan & Coştu, 2022; İlkay & Atik, 2024). Bu nedenle, öğrencilerin özel gereksinim türlerine ilişkin değerler bağlamında empatik anlayışını derinleştirmek üzere 3B dijital oyun temelli bir öğrenme deneyiminin geliştirilmesi önemlidir. Alanyazın incelendiğinde; ulusal düzeyde görme yetersizliği odağındaki eğitsel oyunların empatik eğilimi artırabildiği, işaret dili eğitiminin işitme yetersizliğine yönelik farkındalığı yükselttiği ve empati oyunlarının sosyal hizmet öğrencilerinde empatiyi geliştirebildiği raporlanmıştır (Alkan & Selvi, 2022; Obuz, 2025; Akçetin vd., 2025). Uluslararası düzeyde VR tabanlı simülasyonların empati ve anlayışı geliştirebildiği; bilgilendirilmiş empati modüllerinin tutumları iyileştirdiği; 2B web oyunlarının bakım çalışanlarında ölçülebilir fakat sınırlı artışlar sağladığı bildirilmiştir (Tery vd., 2025; Miller, 2013; Sterkenburg vd., 2019). Bununla birlikte mevcut çalışmalar sıklıkla tek bir özel gereksinim türüne odaklanmakta ve çoklu türleri aynı deneyimde bir araya getiren, bu deneyimi değerler ile ilişkilendiren 3B uygulamalar sınırlı kalmaktadır. Bu çalışma, söz konusu boşluğu çoklu özel gereksinim deneyimlerini tek bir 3B oyunda birleştirerek doldurmayı sağlayacak ve öğrencilerin farklı engellerin birbiriyle kesişen doğasını anlamasını destekleyecektir. Ayrıca, mevcut çalışmalar genellikle bir uygulamanın empati düzeyi üzerindeki genel etkisini ölçmekle yetinmekte; ancak hangi ögelerin empati sürecini nasıl tetiklediğini ve değerler ile ilişkilendirilmesini derinlemesine incelememektedir. Bu proje, yalnızca özel gereksinime dayalı empati varlığını değil, aynı zamanda değerler bağlamında (saygı-sevgi-yardımseverlik) 3B oyun içinde empatiye neyin sebep olduğunu, hangi özel geresinim deneyimlerinin öğrencilerde empati isteği uyandırdığını ortaya çıkarmayı hedefleyerek alanyazındaki bu kritik boşluğu doldurmayı amaçlamaktadır.
+
+--
+Çalışmada, “Empatik Oyun” isimli 3B uygulamanın geliştirilmesinde “mühendislik tasarım süreci” aşamaları kullanılmıştır. Geliştirilen uygulama test edildikten sonra, “durum çalışması” yapılarak nitel veriler toplanmıştır. 
+---
+
+Araştırma Modeli: Yin’e (2014) göre, durum çalışmasının odağı olayları derinlemesine incelemek olup; bu yöntemde tek bir olay üzerinden inceleme yapmak ise tek durum desenidir. Araştırmada, değerler bağlamında empati odaklı öğrenci görüşlerini derinlemesine incelemek amacıyla durum çalışması modeli ve tek durum deseninden yararlanılmıştır.
+•
+Çalışma Grubu (Öğrenciler): Araştırmaya ilçemizdeki bir ortaokulda 7. Sınıf düzeyinde öğrenim gören 10 öğrenci (6 Erkek, 4 Kadın) gönüllü olarak katılmıştır.
+•
+Veri Toplama Aracı: Yarı yapılandırılmış görüşme formu kullanılmıştır. Formda, öğrencilerin senaryo, görev ve mekaniklerin empatiye etkisine ve değerler bağlamında empatiye yönelik açık uçlu soru yer almıştır.
+
+Veri Analizi: Görüşmelerden elde edilen veriler betimsel analiz yöntemiyle çözümlenmiştir. Öğrenci ifadeleri kodlanmış, benzer kodlar bir araya getirilerek temalar oluşturulmuş, bulgular örnek alıntılar ile desteklenmiştir.
+
+---
+Araştırmanın birinci alt problemi olan “Özel gereksinim senaryolarına dayalı 3B oyundaki hangi durum ve oyun ögeleri, ortaokul öğrencilerinin değerler bağlamında empati kurmasını tetikler?” sorusuna yönelik bulgular incelendiğinde; öğrencilerin empati süreçlerini en güçlü şekilde tetikleyen unsurun “hayati risk ve çaresizlik hissi barındıran gerçek yaşam simülasyonları” olduğu görülmüştür. Özellikle görme yetersizliği modunda deneyimlenen “karanlık” ve işitme yetersizliği modundaki “sessizlik” ögeleri, öğrencilerin en çok zorlandığı ve duygusal olarak etkilendiği mekanikler olarak öne çıkmıştır. Bulgularda “karşıdan karşıya geçme” senaryosunun en yüksek frekansla vurgulanması, Mengi’nin (2019) çalışmasında belirttiği, görme yetersizliği olan bireylerin kentsel alanlarda karşılaştığı erişilebilirlik ihlalleri ve güvenlik sorunlarının öğrenciler tarafından sanal ortamda birebir hissedildiğini göstermektedir. Öğrenciler, sadece bir oyun oynamamış, trafik sesleri ve araçların hızı karşısında Ersoy ve Köşger’in (2016) “karşısındakinin bakış açısını üstlenerek duygu ve düşüncelerini kavrama” olarak ifade ettiği empatik süreci, “korku” ve “zorlanma” gibi duygularla deneyimlemişlerdir. Bununla birlikte, disleksi ve renk görme bozukluğu senaryolarındaki “okuma güçlüğü” ve “ürün seçme zorluğu” gibi oyun ögeleri, öğrencilerin günlük yaşamda farkına varmadıkları detayların özel gereksinimli bireyler için ne denli büyük engellere dönüşebileceğini kanıtlamıştır. Bu durum, Toyran vd. (2016) ile Avşar ve Çankaya’nın (2021) ifade ettiği, bu bireylerin toplumda farkındalık eksikliği nedeniyle yaşadığı “anlaşılmama” ve “potansiyellerinin köreltilmesi” sorununa ışık tutmuştur. Oyundaki bu kısıtlayıcı mekanikler, öğrencilerin empatiyi sadece bir “acıma” duygusu olarak değil, fiziksel ve bilişsel bir engellenmişlik hali olarak kavramalarını sağlamıştır. Dolayısıyla, empatiyi tetikleyen gücün, oyunun görsel kalitesi değil, senaryoların yarattığı “yetersizlik hissi” ve bu hissin doğurduğu “başkasına duyulan ihtiyaç” olduğu sonucuna varılmıştır.
+
+---
+
+Araştırmanın ikinci alt problemi olan “Özel gereksinim senaryolarına dayalı 3B oyun deneyimi, öğrencilerin özel gereksinimli bireylere yönelik empati farkındalıklarını değerler bağlamında nasıl etkiler?” sorusu bağlamında; oyun deneyiminin öğrencileri gözlemci yerine saygı, sevgi ve yardımseverlik değerlerini içselleştirmiş aktif bireylere dönüştürdüğü sonucuna ulaşılmıştır. Bulgular, öğrencilerin oyun sonrasında özel gereksinimli bireylere yönelik “aktif yardım etme isteği” geliştirdiklerini ortaya koymuştur. Bu durum, Birinci’nin (2020) empatiyi toplumsal güveni ve birlikte yaşamı güçlendiren bir unsur olarak tanımlamasıyla örtüşmektedir. Öğrenciler, oyun içindeki karakterlerin yaşadığı zorlukları gördükçe, gerçek hayatta “dalga geçme” veya “görmezden gelme” gibi olumsuz davranışların yerine, saygı değerini temel alan bir iletişim dilini benimseme kararı almışlardır. Bu değişim, Özbek’in (2005) belirttiği gibi, empatik tutumun yargıları geri plana alarak anlama çabasını merkeze taşıdığını doğrulamaktadır. Ayrıca oyunun değerler eğitimi üzerindeki etkisi, “Yardımseverlik” temasında en üst düzeye çıkmıştır. Öğrenciler, oyunda hissettikleri çaresizlik anlarında bir “yardımcı figür” arayışına girmişler, bu ihtiyaçtan yola çıkarak gerçek hayatta kendilerinin o yardımcı figür olmaları gerektiğini kavramışlardır. Bu bulgu, Düger’in (2023) empatiyi tek başına bir önkoşul değil, ilke ve hak temelli bir çerçevenin tamamlayıcısı olarak gören yaklaşımını desteklemektedir. Öğrenciler, yardımı bir lütuf olarak değil, sevgi ve insani bir sorumluluk olarak görmeye başlamışlardır. Bununla birlikte işitme ve bedensel gereksinim senaryolarının yarattığı farkındalık, Girgin ve Balcı (2015) ile Yılmaz ve Kahraman’ın (2023) dikkat çektiği sosyal ve iletişim engellerinin aşılmasında, öğrencilerin inisiyatif alma isteğini artırmıştır.
+Sonuç olarak bu çalışma, çoklu özel gereksinim türlerini barındıran Empatik Oyun isimli 3B dijital oyunun; öğrencilerin empati düzeylerini artırmada, TDK’nın (2025) tanımıyla “duygudaşlık” kurmalarında ve bu duyguyu saygı, sevgi, yardımseverlik değerleriyle harmanlayarak kalıcı bir davranış değişikliğine dönüştürmede etkili, yenilikçi ve kapsayıcı bir eğitim materyali olduğunu ortaya koymuştur. Ayrıca araştırma, empatiyi tetikleyen faktörleri projenin sınırları ve tasarlanan mevcut senaryolar çerçevesinde somutlaştırmıştır. Çalışma kapsamında geliştirilen sınırlı sayıdaki kurgu ve oyun ögelerine (karanlık, sessizlik, okuma güçlüğü) rağmen elde edilen veriler; 3B oyun ortamlarındaki bu tür tasarım unsurlarının, öğrencilerde empati süreci doğrudan tetikleyici ve güçlendirici bir etken olarak değerlendirilebileceğini göstermiştir.
+
+Empatik Oyun uygulamasının çalışılabilirliği test edilmiş ve Tablo 2.’de görüldüğü gibi detaylandırılmıştır. Test Konusu Hedeflenen Değer Ölçülen Gerçek Değer Durum Açıklama Oyunun Hızı (FPS) 60 FPS 105 FPS Yüksek Oyunda kasma tespit edilmedi. Bölüm Açılma Süresi 2 Saniye 5 Saniye Hızlı Sahne geçişleri beklenen sürede açılıyor. Araba Çarpma Sayısı En fazla 2 Ortalama 3 Başarılı Arabalar ideal hızda bulundu. Bölümü Bitirme Oran %80 Başarı %75 Başarı Başarılı Görme engelli modunda karşıdan karşıya geçmek zor bulundu. Oyunun Çökme Sayısı 0 Hata 0 Hata Başarılı Oyun bazen sesler açılırken hata verip kapanıyor
+
+zel gereksinim senaryolarına dayalı 3B oyunda empati kurmayı tetikleyen durum ve oyun ögeleri Öğrenci görüşmelerinden elde edilen veriler Tablo 3.’te görüldüğü gibi betimsel analiz sonucunda, tema ve kod altında toplanmıştır. Bu temalar ve her temaya ait kodlar, tablo şeklinde öğrenci ifadeleriyle birlikte sunulmuştur.
+Tema
+Kod
+Frekans (f)
+Tema Frekansı
+Özel Gereksinim Deneyim Senaryoları
+Karşıdan karşıya geçme
+7
+24
+Görme kaybı ve karanlık deneyimi
+5
+Alışveriş yapma ve ürün seçme zorluğu
+4
+Okuma ve anlama güçlüğü
+3
+Görsel algı bozukluğu
+3
+Hareket kısıtlılığı ve fiziksel efor
+2
+Bilişsel ve Duygusal İçselleştirme Süreçleri
+Aşırı zorlanma ve çaresizlik hissi
+8
+16
+Korku ve tehlike algısı
+3
+Simülasyonun sınırlarının ve yapısının farkında olma
+3
+Karakterle özdeşleşme
+2
+Empatiyi Dolaylı Etkileyen Ögeler
+Dış çevrenin acımasızlığı
+7
+13
+Yardımcı figür ihtiyacı ve beklentisi
+4
+İletişim nezaketi ve izin isteme
+2
+Toplam
+53
+53
+Tablo 3. Empatiyi Tetikleyen Durum, Oyun Ögeleri ve Etkileşimler
+Betimsel analiz sonuçlarına göre;
+i) “Özel Gereksinim Deneyim Senaryoları” öğrencilerin empati kurmasını sağlayan en temel ve en sık vurgulanan unsur, engellilik durumunu birebir simüle eden senaryolar olmuştur. Bu tema altında en yüksek frekansa sahip kod, 7 değer ile “Karşıdan karşıya geçme” durumudur. Katılımcıların büyük çoğunluğu, trafiğin yarattığı hayati tehlikeyi en etkileyici an olarak tanımlamıştır. Daha sonra “Görme kaybı ve karanlık deneyimi” (f=5) gelmektedir; öğrencilerin yarısı, hiçbir şey görememenin yarattığı zorluğu özellikle belirtmiştir. Ardından sırasıyla “Alışveriş yapma” (f=4), “Okuma güçlüğü” (f=3) ve “Görsel algı bozukluğu” (f=3) gibi günlük yaşam becerilerini kısıtlayan deneyimler sıralanmıştır. Bu temaya ait örnek öğrenci görüşleri şöyledir;
+“Alış veriş kısmı çünkü boyunun yetmediği yerde zıplarken fiziksel engellide çok uğraş gerektirir.” (Öğrenci 1)
+“Beni görme engelli bireylerin hiç görmemesi karşıdan karşıya çok zor geçebilmeleri etkiledi çünkü neredeyse hiç göremiyorlar. Burada onlara saygı duymam gerektiğini anladım.” (Öğrenci 5)
+“Karşıdan karşıya geçerken fiziksel engelli olduğumu bilmeseler de arabalar çok hızlı gittiği için bayağı zorlandım. Araba sesleri de bunu destekledi. Eğer arabalar biraz daha yardımsever olsaydı 5-10 kere ölmezdim.” (Öğrenci 6)
+“Markette disleksi kısmında yazılar olsaydı okuyamasaydık daha iyi olurdu. Market yazısı beni çok etkiledi.” (Öğrenci 7)
+“Tam renk körü olduğumda karakterin yerinde daha çok hissettim çünkü daha canlandırıcıydı.” (Öğrenci 9)
+ii) “Bilişsel ve Duygusal İçselleştirme Süreçleri” simülasyonun öğrencilerde yarattığı psikolojik etkiler ikinci sırada yer almıştır. En baskın duygu, 8 frekans değeri ile “Aşırı zorlanma ve çaresizlik hissi” olmuştur. Neredeyse tüm katılımcılar, görevleri yaparken hissettikleri bu yoğun zorlanmayı empati süreçlerinin merkezine koymuştur. Buna ek olarak, simülasyonun yarattığı “Korku ve tehlike algısı” (f=3) ve öğrencilerin süreci bilişsel düzeyde analiz ettiğini gösteren “Simülasyonun sınırlarının farkında olma” (f=3) kodları öne çıkmıştır.
+Bu temaya ait örnek öğrenci görüşleri şöyledir;
+“Özellikle karşıdan karşıya geçerken yaşamı riske atıyoruz ancak görme engelli birey bizden binlerce kat daha fazla riske atıyor.” (Öğrenci 1)
+“Karakteri renk körüyken deneyimlediğimde onun görüş açısı beni en çok hissettiren yanıydı. Fiziksel kişisel isteklerimi yerine getirememesiydi.” (Öğrenci 2)
+“Karşıdan karşıya geçerken aşırı zorlandım görme engelli olduğumda bu aşırı tehlikelidir.” (Öğrenci 4)
+“Beni en çok etkileyen sahne işitme engelli bireyin nasıl hissettiğiydi hissetmiş gibi oldum.” (Öğrenci 8)
+iii) “Empatiyi Dolaylı Etkileyen Ögeler” empati sürecini sosyal bağlamla ilişkilendiren bu temada, en yüksek frekans 7 değer ile “Dış çevrenin acımasızlığı” kodunda toplanmıştır. Öğrenciler empatiyi sadece kendi yetersizlikleri üzerinden değil, hızlı araba gibi dışarıdaki tehditler veya saygısız davranışlar üzerinden de kurgulamıştır. Bu olumsuzluklara tepki olarak, katılımcılar (f=4) bir “Yardımcı figür ihtiyacı” olduğunu belirtmiş ve yardımın “İletişim nezaketi” (f=2) çerçevesinde yapılması gerektiğini vurgulamıştır. Bu temaya ait örnek öğrenci görüşleri şöyledir;
+“Kötü olan ise insanların dalga geçmesidir. Etkiledi çünkü eğer gerçek hayatta böyle bir şeyle karşılaşsaydım ona destek olurdum ve aslında dalga geçmezdim.” (Öğrenci 1)
+“Bir teyze veya bir birey olsaydı ve ona yardım edebilseydik daha iyi olurdu. Onu karşıdan karşıya geçirebilirdik.” (Öğrenci 4)
+“Onlarla konuşurken dikkat ederek kibar bir şekilde konuşacağım.” (Öğrenci 8)
+“Bence oyunda bize yardım eden bir karakter olsa daha iyi olabilirdi.” (Öğrenci 10)
+Tablo 3; 3B oyunun empati oluşturma gücünün, özellikle “hayati risk” içeren karşıdan karşıya geçme senaryosu (f=7) ve yarattığı yoğun çaresizlik hissi (f=8) üzerine kurulu olduğu görülmektedir. Frekansların yüksekliği, öğrencilerin bir izleyiciden ziyade, tehlikeyi ve zorluğu hisseden bir deneyimleyiciye dönüştüğünü göstermektedir. Ayrıca sosyal bağlam temasındaki yüksek frekanslar (f=7), oyunun öğrencilere engelliliği sadece fiziksel bir durum olarak değil, toplumsal bir etkileşim sorunu (saygısızlık, yardım ihtiyacı) olarak da başarıyla düşündürdüğünü ortaya koymaktadır.
+2) 3B deneyimin öğrencilerin özel gereksinimli bireylere yönelik empati farkındalıklarına değerler bağlamındaki etkisi
+Öğrenci görüşmelerinden elde edilen veriler Tablo 4.’te görüldüğü gibi betimsel analiz sonucunda, tema ve kod altında toplanmıştır. Bu temalar ve her temaya ait kodlar, tablo şeklinde öğrenci ifadeleriyle birlikte sunulmuştur.
+Tema
+Kod
+Frekans (f)
+Tema Frekansı
+Değerler Farkındalığı ve İçselleştirme
+Yardımseverlik bilincinin pekişmesi
+8
+29
+Sevgi değeri ve insani yaklaşım
+7
+Saygı değerinin gelişimi ve önemsenmesi
+7
+Olumsuz davranışlardan kaçınma bilinci
+4
+İletişim nezaketi ve diline dikkat etme
+3
+Davranışsal Dönüşüm ve Eylem
+Aktif yardım etme isteği ve kararlılığı
+9
+17
+Gerçek hayat senaryolarına uygulama
+5
+Doğru destek ve müdahale yöntemini öğrenme
+3
+Bakış Açısı ve Empatik Gelişim
+Empati kurma becerisinin ve anlayışın artması
+6
+15
+Özel gereksinimli bireylerin yaşadığı zorlukları derinlemesine anlama
+5
+Ön yargısız ve duyarlı bir bakış açısı kazanma
+4
+Toplam
+54
+61
+Tablo 4. Empati Farkındalığının Değerler Bağlamında Etkilenmesi
+Betimsel analiz sonuçlarına göre;
+i) “Değerler Farkındalığı ve İçselleştirme” oyunun öğrenciler üzerindeki en yoğun ve belirgin etkisi, değerler sisteminde yarattığı farkındalık olmuştur. “Yardımseverlik bilincinin pekişmesi” (f=8) listenin başında yer alırken, “Sevgi değeri ve insani yaklaşım” (f=7) kodunun, “Saygı değerinin gelişimi” (f=7) ile eşdeğer bir ağırlığa sahip olduğu görülmüştür. Öğrenciler, özel gereksinimli bireylere yaklaşımın temelinde sadece saygının değil, sevginin de olması gerektiğini, onları “bizden biri” olarak görmenin önemini vurgulamıştır. Bu üçlü bağlama (Yardımseverlik-Sevgi-Saygı) ek olarak, “Olumsuz davranışlardan kaçınma” (f=4) ve “İletişim nezaketi” (f=3) kodları, değerlerin sosyal ilişkilere yansımasını da göstermektedir. Bu temaya ait örnek öğrenci görüşleri şöyledir;
+“Etkiledi çünkü eğer gerçek hayatta böyle bir şeyle karşılaşsaydım ona destek olurdum ve aslında dalga geçmezdim.” (Öğrenci 1)
+“İlk önce insanlara ne olursa olsun yardım etmemizi öğretti ve daha saygılı olmamızı bence sevgi saygı ve yardımseverlik hepsi çok önemli.” (Öğrenci 3)
+“Artık bir özel gereksinimli bireyi gördüğümde ona direkt yardım edeceğim. Bu sevgi ile de ilişkilendirilebilir.” (Öğrenci 5)
+“Yardıma ihtiyacı olanları anlayıp sevgisi ile yaklaşmalıyız.” (Öğrenci 7)
+“Ben oyunu oynadıktan sonra görme engelli bireylere saygım arttı insanlarında böyle özel gereksinimli insanlarla dalga geçilmemeli. Onlarla konuşurken cümlelerime daha dikkat ederek kibar bir şekilde konuşacağım.” (Öğrenci 8)
+ii) “Davranışsal Dönüşüm ve Eylem” öğrencilerin duyguyu eyleme dökme isteği ikinci en güçlü tema olarak ortaya çıkmıştır. Bu tema altındaki “Aktif yardım etme isteği ve kararlılığı” (f=9), tüm analizdeki en yüksek frekansa sahip kodlardan biri olup; neredeyse tüm öğrenciler aktif yardımcı role geçeceklerini belirtmiştir. Öğrenciler ayrıca bu isteği soyut bırakmayıp “Gerçek hayat senaryolarına uygulama” (f=5) ve “Doğru destek yöntemini öğrenme” (f=3) kodlarıyla somutlaştırmışlardır. Bu temaya ait örnek öğrenci görüşleri şöyledir;
+“Çok değiştirdi önceden kaçınırdım ancak bu oyunu oynayınca artık onlara yardım edeceğim.” (Öğrenci 1)
+“Uygun destek sunmak beni en çok etkileyen şey olurdu.” (Öğrenci 2)
+“Teyzenin poşetlerini taşırdım.” (Öğrenci 4)
+“Bu oyunda yardımseverlik konusunda araba ile yolda giderken özel gereksinimli birini gördüğümde yavaşlamam ve onu karşıdan karşıya geçirmem gerektiğini anladım.” (Öğrenci 6)
+“Bundan sonra bu gereksinimlerden birine sahip olan birini gördüğümde yardımcı olacağım.” (Öğrenci 7)
+“Evet etkiledi artık hayatımda özel gereksinimli bireylere daha çok yardım edeceğim.” (Öğrenci 10)
+iii) “Bakış Açısı ve Empatik Gelişim” oyunun zihinsel arka planı oluşturan bu temada, “Empati kurma becerisinin artması” (f=6) ve “Engellilerin yaşadığı zorlukları derinlemesine anlama”
+(f=5) kodları öne çıkmıştır. Öğrenciler, özel gereksinimli bireylere karşı “Ön yargısız ve duyarlı bir bakış açısı kazanma” (f=4) sürecini deneyimlemiş ve onlara daha farklı, daha “insani” bir gözle bakmaya başladıklarını ifade etmiştir. Bu temaya ait örnek öğrenci görüşleri şöyledir;
+“Bu oyun benim açımdan özel gereksinim kavramını şöyle geliştirdi; empati.” (Öğrenci 2)
+“Zorluğu anlamayı kolaylaştıran şey tabiki de empati kurmak ama eğer empati kurmazsak sadece özel gereksinimli insanlar değil herkes üzülür.” (Öğrenci 3)
+“Onları asla göründüğü gibi algılamamalıyız. Onların da bir insan olduğu, onlara karşı iyi davranmam gerektiğini ve onlara empati ile yaklaşacağım.” (Öğrenci 5)
+“Bu oyunda empati yapmayı öğrendim.” (Öğrenci 9)
+“Onlara daha farklı bir gözle ve onlara daha çok yardımcı olacağım.” (Öğrenci 10)
+Tablo 4; 3B oyun deneyiminin öğrencilerde yarattığı etkinin merkezinde “Değerler Farkındalığı” (f=29) temasının yer aldığı görülmektedir. Öğrenciler, empatiyi sadece teknik bir anlama süreci olarak değil; “Sevgi”, “Saygı” ve “Yardımseverlik” değerlerinin birleşimi olan insani bir sorumluluk olarak tanımlamışlardır. “Sevgi”, “Saygı” ve “Yardımseverlik” değerleri etrafında şekillenen bu süreç, öğrencilerin sadece zihinsel bir empati kurmakla kalmayıp, “Aktif yardım etme isteği” (f=9) gibi yüksek frekanslı kodlarla bunu eyleme dökme kararlılığı gösterdiklerini kanıtlamaktadır. Bu durum, oyunun empatiyi tetiklemede ve değerleri kalıcı
+    `;
+
+    async function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const container = document.getElementById('chat-messages');
+        const text = input.value.trim();
+
+        if (!text) return;
+
+        container.innerHTML += `<div class="message user-msg">${text}</div>`;
+        input.value = '';
+        container.scrollTop = container.scrollHeight;
+
+        const loadingId = "loading-" + Date.now();
+        container.innerHTML += `<div class="message bot-msg" id="${loadingId}">...</div>`;
+        container.scrollTop = container.scrollHeight;
+
+        try {
+            const response = await fetch("https://api.deepseek.com/chat/completions", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${DEEPSEEK_API_KEY}`
+                },
+                body: JSON.stringify({
+                    model: "deepseek-chat",
+                    messages: [
+                        {
+                            role: "system",
+                            content: `Sen 'Empatik Oyun' projesinin resmi asistanısın. Görevin: Kullanıcıya sağlanan verilere dayanarak cevap vermek. KRİTİK KURAL: Cevapların asla 5 cümleyi geçmemeli, çok kısa ve öz olmalı. PROJE VERİLERİ: ${PROJE_VERILERI}`
+                        },
+                        {
+                            role: "user",
+                            content: text
+                        }
+                    ],
+                    stream: false
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.error) {
+                document.getElementById(loadingId).innerText = "Hata: " + data.error.message;
+            } else {
+                const botAnswer = data.choices[0].message.content;
+                document.getElementById(loadingId).innerText = botAnswer;
+            }
+
+        } catch (e) {
+            document.getElementById(loadingId).innerText = "Bağlantı sorunu oluştu.";
+            console.error(e);
+        }
+        container.scrollTop = container.scrollHeight;
+    }
+
+    function toggleChat() {
+        const win = document.getElementById('chat-window');
+        win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    document.getElementById('chat-input').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+</script>
+
+</body>
+</html>
